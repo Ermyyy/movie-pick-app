@@ -1,26 +1,426 @@
-@import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background:
+    radial-gradient(circle at top, rgba(79, 70, 229, 0.16), transparent 30%),
+    linear-gradient(180deg, #0b1020 0%, #0a1020 100%);
+  color: #f3f4f6;
   font-family: Arial, Helvetica, sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+/* ===== COMMON PAGE ===== */
+
+.page {
+  min-height: 100vh;
+  padding: 48px 20px 64px;
+}
+
+.container {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+/* ===== HERO ===== */
+
+.hero {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+.heroSubtitle {
+  margin: 0 0 10px;
+  color: #ff5a52;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.heroTitle {
+  margin: 0 0 14px;
+  font-size: 56px;
+  line-height: 1.05;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.heroText {
+  margin: 0 auto;
+  max-width: 640px;
+  color: #9ca3af;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+/* ===== SEARCH ===== */
+
+.search {
+  max-width: 620px;
+  margin: 0 auto 42px;
+  display: flex;
+  gap: 12px;
+}
+
+.searchInput {
+  flex: 1;
+  height: 54px;
+  padding: 0 18px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(17, 24, 39, 0.82);
+  color: #ffffff;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.searchInput::placeholder {
+  color: #6b7280;
+}
+
+.searchInput:focus {
+  border-color: rgba(255, 90, 82, 0.45);
+  box-shadow: 0 0 0 4px rgba(255, 90, 82, 0.08);
+}
+
+.searchButton {
+  height: 54px;
+  padding: 0 22px;
+  border: none;
+  border-radius: 16px;
+  background: #ff5a52;
+  color: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.18s ease, opacity 0.18s ease;
+}
+
+.searchButton:hover {
+  transform: translateY(-1px);
+  opacity: 0.94;
+}
+
+/* ===== STATES ===== */
+
+.statusText {
+  margin-top: 32px;
+  text-align: center;
+  color: #a5afc1;
+  font-size: 16px;
+}
+
+/* ===== MOVIES GRID ===== */
+
+.moviesGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 24px;
+}
+
+/* ===== MOVIE CARD ===== */
+
+.movieCard {
+  display: block;
+  overflow: hidden;
+  border-radius: 22px;
+  background: rgba(16, 23, 40, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
+  transition:
+    transform 0.22s ease,
+    box-shadow 0.22s ease,
+    border-color 0.22s ease;
+}
+
+.movieCard:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.42);
+  border-color: rgba(255, 90, 82, 0.2);
+}
+
+.moviePoster {
+  width: 100%;
+  height: 330px;
+  object-fit: cover;
+  background: #121826;
+}
+
+.movieContent {
+  padding: 16px 16px 18px;
+}
+
+.movieTitle {
+  margin: 0 0 8px;
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.movieMeta {
+  margin: 0;
+  color: #98a3b6;
+  font-size: 14px;
+}
+
+/* ===== MOVIE DETAILS PAGE ===== */
+
+.moviePage {
+  min-height: 100vh;
+  padding: 48px 20px;
+}
+
+.moviePageContainer {
+  max-width: 1100px;
+  margin: 0 auto;
+  min-height: calc(100vh - 96px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.movieDetailsCard {
+  width: 100%;
+  max-width: 980px;
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 34px;
+  align-items: center;
+  background: rgba(11, 19, 37, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 28px;
+  padding: 28px;
+  box-shadow: 0 22px 60px rgba(0, 0, 0, 0.42);
+}
+
+.moviePosterWrapper {
+  width: 100%;
+}
+
+.movieDetailsPoster {
+  width: 100%;
+  border-radius: 22px;
+  object-fit: cover;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+}
+
+.movieDetailsContent {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.movieBadge {
+  align-self: flex-start;
+  margin: 0 0 14px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: #ff5a52;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.movieDetailsTitle {
+  margin: 0 0 16px;
+  color: #ffffff;
+  font-size: 58px;
+  line-height: 1.03;
+  font-weight: 800;
+}
+
+.movieMetaRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.movieMetaChip {
+  padding: 9px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.09);
+  color: #e5e7eb;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.movieGenre {
+  margin: 0 0 18px;
+  color: #ff6b63;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.moviePlot {
+  margin: 0 0 24px;
+  max-width: 560px;
+  color: #c4cfdd;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.movieInfoList {
+  display: grid;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.movieInfoItem {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.movieInfoLabel {
+  color: #8c97aa;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.movieInfoValue {
+  color: #ffffff;
+  font-size: 18px;
+  line-height: 1.45;
+}
+
+.movieBackButton {
+  align-self: flex-start;
+  padding: 14px 20px;
+  border-radius: 16px;
+  background: #ff5a52;
+  color: #ffffff;
+  font-weight: 800;
+  transition: transform 0.18s ease, opacity 0.18s ease;
+}
+
+.movieBackButton:hover {
+  transform: translateY(-1px);
+  opacity: 0.94;
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width: 900px) {
+  .heroTitle {
+    font-size: 42px;
+  }
+
+  .movieDetailsCard {
+    grid-template-columns: 1fr;
+    max-width: 560px;
+    text-align: center;
+  }
+
+  .movieBadge,
+  .movieBackButton {
+    align-self: center;
+  }
+
+  .movieMetaRow {
+    justify-content: center;
+  }
+
+  .moviePlot {
+    max-width: 100%;
+  }
+
+  .movieInfoItem {
+    text-align: center;
+  }
+
+  .movieDetailsTitle {
+    font-size: 40px;
+  }
+}
+
+@media (max-width: 640px) {
+  .page,
+  .moviePage {
+    padding: 28px 14px 40px;
+  }
+
+  .heroTitle {
+    font-size: 34px;
+  }
+
+  .heroText {
+    font-size: 14px;
+  }
+
+  .search {
+    flex-direction: column;
+  }
+
+  .searchButton {
+    width: 100%;
+  }
+
+  .moviesGrid {
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .moviePoster {
+    height: 260px;
+  }
+
+  .movieTitle {
+    font-size: 18px;
+  }
+
+  .movieDetailsCard {
+    padding: 18px;
+    gap: 20px;
+  }
+
+  .movieDetailsTitle {
+    font-size: 32px;
+  }
+
+  .movieGenre {
+    font-size: 16px;
+  }
+
+  .movieInfoValue {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 460px) {
+  .moviesGrid {
+    grid-template-columns: 1fr;
+  }
 }
