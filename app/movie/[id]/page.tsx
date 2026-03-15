@@ -7,20 +7,29 @@ type Props = {
 }
 
 async function getMovie(id: string) {
-  const response = await fetch(
-    `https://www.omdbapi.com/?apikey=${process.env.OMDB_API_KEY}&i=${id}&plot=full`,
-    {
-      cache: 'no-store',
-    }
-  )
+  const url = `https://www.omdbapi.com/?apikey=${process.env.OMDB_API_KEY}&i=${id}&plot=full`
 
-  if (!response.ok) {
-    throw new Error('Failed to fetch movie')
+  const response = await fetch(url, {
+    cache: 'no-store',
+  })
+
+  const text = await response.text()
+
+  let data
+
+  try {
+    data = JSON.parse(text)
+  } catch {
+    console.error('OMDb raw response:', text)
+    throw new Error('OMDb returned invalid JSON')
   }
 
-  return response.json()
-}
+  if (!response.ok || data.Response === 'False') {
+    throw new Error(data.Error || 'Failed to fetch movie')
+  }
 
+  return data
+}
 export default async function Page({ params }: Props) {
   const { id } = await params
   const movie = await getMovie(id)

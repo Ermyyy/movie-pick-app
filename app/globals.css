@@ -84,6 +84,7 @@ input {
 /* ===== SEARCH ===== */
 
 .search {
+  width: 100%;
   max-width: 620px;
   margin: 0 auto 42px;
   display: flex;
@@ -366,6 +367,294 @@ input {
   }
 }
 
+@media (max-width: 460px) {
+  .moviesGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.page--cinematic {
+  position: relative;
+  overflow: hidden;
+}
+
+.pageGlow {
+  position: fixed;
+  inset: auto;
+  width: 480px;
+  height: 480px;
+  border-radius: 50%;
+  filter: blur(90px);
+  pointer-events: none;
+  opacity: 0.22;
+  z-index: 0;
+  animation: drift 14s ease-in-out infinite;
+}
+
+.pageGlow--one {
+  top: -80px;
+  left: -80px;
+  background: #4f46e5;
+}
+
+.pageGlow--two {
+  right: -120px;
+  bottom: -120px;
+  background: #ff5a52;
+  animation-delay: -4s;
+}
+
+.pageNoise {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  z-index: 0;
+  background-image:
+    radial-gradient(circle at 20% 20%, white 0.5px, transparent 0.5px),
+    radial-gradient(circle at 80% 30%, white 0.5px, transparent 0.5px),
+    radial-gradient(circle at 40% 70%, white 0.5px, transparent 0.5px),
+    radial-gradient(circle at 70% 80%, white 0.5px, transparent 0.5px);
+  background-size: 180px 180px;
+  animation: noiseMove 18s linear infinite;
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+}
+
+.heroStats {
+  margin-top: 26px;
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.heroStatCard {
+  min-width: 140px;
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: rgba(14, 20, 36, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(12px);
+}
+
+.heroStatLabel {
+  display: block;
+  color: #94a3b8;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+
+.heroStatValue {
+  display: block;
+  color: white;
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.heroStatValue--small {
+  font-size: 15px;
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.searchScene {
+  margin: 36px auto 8px;
+  min-height: 300px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.searchSceneTitle {
+  margin: 22px 0 8px;
+  color: white;
+  font-size: 24px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.searchSceneText {
+  margin: 0;
+  color: #94a3b8;
+  font-size: 15px;
+  text-align: center;
+}
+
+.scanner {
+  position: relative;
+  width: 170px;
+  height: 170px;
+  display: grid;
+  place-items: center;
+}
+
+.scannerRing {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.scannerRing--one {
+  animation: pulseRing 2.4s ease-out infinite;
+}
+
+.scannerRing--two {
+  animation: pulseRing 2.4s ease-out infinite 0.45s;
+}
+
+.scannerRing--three {
+  animation: pulseRing 2.4s ease-out infinite 0.9s;
+}
+
+.scannerCore {
+  position: relative;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: radial-gradient(circle at center, #ff6b63 0%, #ff5a52 40%, #7f1d1d 100%);
+  box-shadow:
+    0 0 40px rgba(255, 90, 82, 0.45),
+    0 0 80px rgba(79, 70, 229, 0.15);
+  animation: corePulse 2.2s ease-in-out infinite;
+}
+
+.scannerDot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  margin: -7px;
+  border-radius: 50%;
+  background: white;
+}
+
+.scannerDot--one {
+  animation: orbit 2.6s linear infinite;
+}
+
+.scannerDot--two {
+  animation: orbit 3.2s linear infinite reverse;
+}
+
+.scannerDot--three {
+  animation: orbitSmall 1.8s linear infinite;
+}
+
+.movieCardShell {
+  position: relative;
+}
+
+.moviePosterWrap {
+  position: relative;
+  overflow: hidden;
+}
+
+.movieOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0) 20%,
+    rgba(0, 0, 0, 0.18) 60%,
+    rgba(0, 0, 0, 0.36) 100%
+  );
+  pointer-events: none;
+}
+
+.favoriteButton {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 42px;
+  height: 42px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(10, 16, 32, 0.78);
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+  z-index: 3;
+  backdrop-filter: blur(10px);
+  transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease;
+}
+
+.favoriteButton:hover {
+  transform: scale(1.08);
+}
+
+.favoriteButton--active {
+  background: #ff5a52;
+  color: white;
+  box-shadow: 0 10px 24px rgba(255, 90, 82, 0.35);
+}
+
+@keyframes drift {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(40px, 20px) scale(1.08);
+  }
+}
+
+@keyframes noiseMove {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(30px, 20px, 0);
+  }
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.45);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+@keyframes corePulse {
+  0%, 100% {
+    transform: scale(0.96);
+  }
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+@keyframes orbit {
+  0% {
+    transform: rotate(0deg) translateX(42px) rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg) translateX(42px) rotate(-360deg);
+  }
+}
+
+@keyframes orbitSmall {
+  0% {
+    transform: rotate(0deg) translateX(24px) rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg) translateX(24px) rotate(-360deg);
+  }
+}
+
 @media (max-width: 640px) {
   .page,
   .moviePage {
@@ -381,46 +670,28 @@ input {
   }
 
   .search {
+    width: 100%;
+    max-width: 100%;
+    display: flex;
     flex-direction: column;
+    gap: 14px;
+  }
+
+  .searchInput {
+    display: block;
+    width: 100%;
+    min-height: 64px;
+    height: 64px;
+    padding: 0 20px;
+    font-size: 16px;
+    border-radius: 18px;
   }
 
   .searchButton {
     width: 100%;
-  }
-
-  .moviesGrid {
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-  }
-
-  .moviePoster {
-    height: 260px;
-  }
-
-  .movieTitle {
-    font-size: 18px;
-  }
-
-  .movieDetailsCard {
-    padding: 18px;
-    gap: 20px;
-  }
-
-  .movieDetailsTitle {
-    font-size: 32px;
-  }
-
-  .movieGenre {
+    min-height: 64px;
+    height: 64px;
     font-size: 16px;
-  }
-
-  .movieInfoValue {
-    font-size: 16px;
-  }
-}
-
-@media (max-width: 460px) {
-  .moviesGrid {
-    grid-template-columns: 1fr;
+    border-radius: 18px;
   }
 }
